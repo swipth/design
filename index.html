@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lens="all">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>史万平 · AI架构师</title>
+  <meta name="description" content="史万平，AI架构师。IT、智能体、数据、网络四套架构，以及企业数字化平台的项目交付。">
+  <style>
+    :root {
+      --sheet: #ffffff;
+      --desk: #f4f7fb;
+      --ink: #0f172a;
+      --muted: #52627a;
+      --line: rgba(15, 23, 42, 0.1);
+      --edge: #d5e2f0;
+      --seal: #0b6bcb;
+      --seal-deep: #0a4f9c;
+      --moss: #0e7490;
+      --moss-soft: rgba(14, 116, 144, 0.1);
+      --seal-soft: rgba(11, 107, 203, 0.08);
+      --serif: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --num: "Cascadia Mono", "Consolas", ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background-color: var(--desk);
+      background-image:
+        linear-gradient(rgba(11, 107, 203, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(11, 107, 203, 0.05) 1px, transparent 1px);
+      background-size: 32px 32px;
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    ::selection { background: #d6e8ff; color: var(--ink); }
+
+    button, a { -webkit-tap-highlight-color: transparent; }
+
+    .sheet {
+      max-width: 1120px;
+      margin: 22px auto;
+      padding: 28px 36px 40px;
+      background: var(--sheet);
+      border: 1px solid var(--edge);
+      border-top: 2px solid var(--seal);
+      box-shadow: 0 16px 40px rgba(15, 40, 80, 0.06);
+    }
+
+    .topbar, .hero, .lenses, .index, .method, .foot {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: baseline;
+      padding-bottom: 14px;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .topbar span:last-child { letter-spacing: 0.08em; text-transform: none; color: var(--muted); }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+      gap: 48px;
+      padding: 36px 0 32px;
+    }
+
+    .kicker {
+      margin: 0 0 14px;
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      color: var(--seal);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 650;
+      font-size: clamp(36px, 4.6vw, 56px);
+      line-height: 1.18;
+      letter-spacing: 0.01em;
+    }
+
+    h1 br { display: none; }
+
+    .lead {
+      max-width: 38em;
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .titleblock {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      max-width: 420px;
+      border: 1px solid var(--edge);
+      font-size: 13px;
+    }
+
+    .titleblock div {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .titleblock div:nth-last-child(-n + 2) { border-bottom: 0; }
+
+    .titleblock .k {
+      color: var(--muted);
+      letter-spacing: 0.12em;
+      border-right: 1px solid var(--line);
+    }
+
+    .stackfig { margin: 0; }
+
+    .stack {
+      display: grid;
+      gap: 6px;
+    }
+
+    .layer {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      min-height: 42px;
+      padding: 8px 12px;
+      border: 1px solid var(--edge);
+      background: #f8fbff;
+      font-family: var(--sans);
+      letter-spacing: 0.02em;
+    }
+
+    .layer b {
+      font-family: var(--num);
+      font-weight: 400;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+    }
+
+    .layer.core {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    .cross {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 2px 0;
+      color: var(--moss);
+      font-size: 13px;
+      letter-spacing: 0.06em;
+    }
+
+    .stackfig figcaption {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .lenses {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      padding: 28px 0;
+    }
+
+    .lens {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      width: 100%;
+      height: 100%;
+      padding: 22px 22px 18px;
+      border: 1px solid var(--ink);
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .lens:hover { background: rgba(11, 107, 203, 0.04); }
+
+    .lens:focus-visible, .plate:focus-visible {
+      outline: 2px solid var(--seal);
+      outline-offset: 3px;
+    }
+
+    .lens-kicker {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+    }
+
+    .lens[data-lens="design"] .lens-kicker { color: var(--seal); }
+    .lens[data-lens="team"] .lens-kicker { color: var(--moss); }
+
+    .lens-title {
+      margin-top: 8px;
+      font-family: var(--serif);
+      font-weight: 650;
+      font-size: 32px;
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+    }
+
+    .lens-text {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    .lens ul {
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .lens li {
+      position: relative;
+      margin: 0;
+      padding: 7px 0 7px 14px;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .lens li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 16px;
+      width: 5px;
+      height: 5px;
+      background: currentColor;
+    }
+
+    .lens[aria-pressed="true"] { color: var(--sheet); }
+    .lens[data-lens="design"][aria-pressed="true"] { background: var(--seal-deep); }
+    .lens[data-lens="team"][aria-pressed="true"] { background: var(--moss); }
+
+    .lens[aria-pressed="true"] .lens-kicker,
+    .lens[aria-pressed="true"] .lens-text { color: rgba(255, 255, 255, 0.78); }
+
+    .lens[aria-pressed="true"] li { border-top-color: rgba(246, 243, 236, 0.22); }
+
+    html[data-lens="design"] .lens[data-lens="team"],
+    html[data-lens="team"] .lens[data-lens="design"] { opacity: 0.72; }
+
+    .hint {
+      grid-column: 1 / -1;
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .index { padding: 8px 0 6px; }
+
+    .index-head {
+      padding: 22px 0 8px;
+    }
+
+    .index-head h2, .method h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 650;
+      font-size: 28px;
+      letter-spacing: 0.04em;
+    }
+
+    .index-head p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .plate {
+      display: grid;
+      grid-template-columns: 86px minmax(0, 1fr) 92px;
+      gap: 8px 18px;
+      padding: 22px 12px;
+      border-top: 1px solid var(--line);
+      color: inherit;
+      text-decoration: none;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .plate:last-child { border-bottom: 1px solid var(--line); }
+
+    .no {
+      position: relative;
+      font-family: var(--num);
+      font-size: 28px;
+      line-height: 1;
+      letter-spacing: 0.04em;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-bottom: 6px;
+      color: var(--seal);
+      font-size: 12px;
+      letter-spacing: 0.16em;
+    }
+
+    .plate h3 {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 650;
+      font-size: 26px;
+      letter-spacing: 0.02em;
+      line-height: 1.25;
+    }
+
+    .sub {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .lines { margin-top: 12px; display: grid; gap: 8px; }
+
+    .line {
+      margin: 0;
+      padding: 8px 10px;
+      font-size: 14.5px;
+      line-height: 1.65;
+      transition: opacity 0.2s ease, background 0.2s ease;
+    }
+
+    .line em {
+      display: inline-block;
+      margin-right: 8px;
+      padding: 0 6px;
+      border: 1px solid currentColor;
+      font-family: var(--sans);
+      font-style: normal;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      line-height: 1.7;
+      vertical-align: 1px;
+    }
+
+    .design-line em { color: var(--seal); }
+    .team-line em { color: var(--moss); }
+
+    html[data-lens="design"] .team-line { opacity: 0.55; }
+    html[data-lens="team"] .design-line { opacity: 0.55; }
+
+    html[data-lens="design"] .design-line {
+      background: var(--seal-soft);
+      box-shadow: inset 3px 0 0 var(--seal);
+    }
+
+    html[data-lens="team"] .team-line {
+      background: var(--moss-soft);
+      box-shadow: inset 3px 0 0 var(--moss);
+    }
+
+    .go {
+      align-self: start;
+      justify-self: end;
+      margin-top: 2px;
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+    }
+
+    .plate:hover, .plate:focus-visible {
+      background: #f4f9ff;
+      color: inherit;
+      box-shadow: inset 3px 0 0 var(--seal);
+    }
+
+    .plate:hover .sub,
+    .plate:focus-visible .sub,
+    .plate:hover .go,
+    .plate:focus-visible .go,
+    .plate:hover .tag,
+    .plate:focus-visible .tag { color: var(--seal); }
+
+    html[data-lens="design"] .plate:hover .team-line,
+    html[data-lens="design"] .plate:focus-visible .team-line,
+    html[data-lens="team"] .plate:hover .design-line,
+    html[data-lens="team"] .plate:focus-visible .design-line,
+    .plate:hover .line,
+    .plate:focus-visible .line {
+      opacity: 1;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .plate:hover .design-line em,
+    .plate:hover .team-line em,
+    .plate:focus-visible .design-line em,
+    .plate:focus-visible .team-line em { color: inherit; }
+
+    .method { padding: 28px 0 8px; border-bottom: 0; }
+
+    .method h2 { margin-bottom: 8px; }
+
+    .method > p {
+      margin: 0 0 18px;
+      max-width: 40em;
+      color: var(--muted);
+    }
+
+    .rules {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 36px;
+    }
+
+    .rule {
+      padding: 16px 0 18px;
+      border-top: 1px solid var(--edge);
+    }
+
+    .rule b {
+      display: block;
+      margin-bottom: 10px;
+      font-family: var(--serif);
+      font-weight: 650;
+      font-size: 20px;
+      letter-spacing: 0.02em;
+    }
+
+    .rule span {
+      display: block;
+      margin-bottom: 8px;
+      font-family: var(--num);
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      color: var(--seal);
+    }
+
+    .rule p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 28px;
+      padding-top: 14px;
+      border-bottom: 0;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+    }
+
+    .gate {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .gate[hidden],
+    .sheet[hidden] { display: none !important; }
+
+    .gate-card {
+      width: min(420px, 100%);
+      padding: 32px 28px 28px;
+      background: #ffffff;
+      border: 1px solid var(--edge);
+      border-top: 2px solid var(--seal);
+      box-shadow: 0 16px 40px rgba(15, 40, 80, 0.08);
+    }
+
+    .gate-title {
+      margin: 0;
+      font-family: var(--sans);
+      font-weight: 650;
+      font-size: 32px;
+      letter-spacing: 0.02em;
+      line-height: 1.3;
+    }
+
+    .gate-card label {
+      display: block;
+      margin-top: 22px;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+    }
+
+    .gate-card input {
+      width: 100%;
+      margin-top: 8px;
+      padding: 10px 12px;
+      border: 1px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      letter-spacing: 0.28em;
+    }
+
+    .gate-card input:focus-visible,
+    .gate-card button:focus-visible {
+      outline: 2px solid var(--seal);
+      outline-offset: 3px;
+    }
+
+    .gate-error {
+      margin: 10px 0 0;
+      color: #d14343;
+      font-size: 14px;
+    }
+
+    .gate-card button {
+      width: 100%;
+      margin-top: 18px;
+      padding: 10px 12px;
+      border: 1px solid var(--seal-deep);
+      background: var(--seal-deep);
+      color: #ffffff;
+      font: inherit;
+      letter-spacing: 0.18em;
+      cursor: pointer;
+    }
+
+    @media (max-width: 860px) {
+      h1 br { display: block; }
+      .sheet { margin: 12px; padding: 18px 16px 24px; }
+      .hero, .lenses, .rules { grid-template-columns: 1fr; }
+      .plate { grid-template-columns: 56px minmax(0, 1fr); }
+      .go { grid-column: 2; justify-self: start; padding-bottom: 4px; }
+      .topbar { letter-spacing: 0.08em; }
+      .rule { min-height: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .lens, .line, .plate { transition: none; }
+    }
+
+    @media print {
+      body { background: white; }
+      .sheet { margin: 0; box-shadow: none; border: 0; }
+      .plate { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="gate" id="gate">
+    <form class="gate-card" id="gate-form" autocomplete="off">
+      <p class="kicker">访问校验</p>
+      <p class="gate-title">史万平 · AI架构师</p>
+      <p class="lead">输入密码后查看架构索引。</p>
+      <label for="gate-password">访问密码</label>
+      <input id="gate-password" name="password" type="password" inputmode="numeric" autocomplete="current-password" required>
+      <p class="gate-error" id="gate-error" hidden>密码不正确</p>
+      <button type="submit">进入</button>
+    </form>
+  </div>
+  <main class="sheet" id="sheet" hidden>
+    <header class="topbar">
+      <span>Architecture Index</span>
+      <span>史万平 · AI架构师</span>
+    </header>
+
+    <section class="hero">
+      <div>
+        <p class="kicker">架构设计 · 团队交付</p>
+        <h1>架构要能交给<br>团队执行</h1>
+        <p class="lead">四套架构，加一段已经落地的项目。分层说明系统怎么搭；边界、节奏和验收说明人怎么干。两组经验写在同一批材料里。</p>
+        <div class="titleblock">
+          <div class="k">图号</div><div>IDX-00</div>
+          <div class="k">图名</div><div>架构与交付索引</div>
+          <div class="k">编制</div><div>史万平 · AI架构师</div>
+          <div class="k">范围</div><div>产品 / 智能体 / 数据 / 网络 / 项目</div>
+        </div>
+      </div>
+      <figure class="stackfig">
+        <div class="stack" aria-hidden="true">
+          <div class="layer"><b>04</b>数据与智能决策</div>
+          <div class="layer"><b>03</b>生产与质量</div>
+          <div class="layer"><b>02</b>业务运营</div>
+          <div class="layer core"><b>BIP</b>业财一体，横贯各层</div>
+          <div class="layer"><b>01</b>基础协同与合规底座</div>
+        </div>
+        <div class="cross" aria-hidden="true"><span>横切</span><span>权限 · 分区 · 时钟 · 审计</span></div>
+        <figcaption>IT 架构的分层。数据、网络、智能体三套材料，把权限、底座和治理嵌进每一层。团队按层认领，按年收口。</figcaption>
+      </figure>
+    </section>
+
+    <section class="lenses" aria-label="突出哪一种经验">
+      <button type="button" class="lens" data-lens="design" aria-pressed="false">
+        <span class="lens-kicker">经验 01</span>
+        <span class="lens-title">架构设计</span>
+        <span class="lens-text">从合规、完整性和不可绕过往下画。系统清单排在约束后面。</span>
+        <ul>
+          <li>产品分四层，业财中枢横贯，合规底座先建</li>
+          <li>智能体五层、两条横切、十条边界，可排障、可回滚</li>
+          <li>数据按密级 × 操作定权，L4 默认不可删除</li>
+          <li>办公、生产、实验室分区；时钟、堡垒机、备份可核验</li>
+        </ul>
+      </button>
+      <button type="button" class="lens" data-lens="team" aria-pressed="false">
+        <span class="lens-kicker">经验 02</span>
+        <span class="lens-title">团队管理</span>
+        <span class="lens-text">架构图同时是分工表。<br>谁定规则、谁不能碰业务数据、今年不建什么，都写在里面。</span>
+        <ul>
+          <li>业务、QA、信息安全会签，质量负责人批准后才授权</li>
+          <li>QA 定规则，基础架构保证规则不能被绕过</li>
+          <li>三年节奏，先上最小完备集，九类系统不同时铺开</li>
+          <li>场景架构卡写明责任人；故障五步复盘，回写发布门禁</li>
+        </ul>
+      </button>
+      <p class="hint" id="lens-hint">两组并列。点一组，另一组退到后面，下面每份材料会跟着突出对应的那一行。</p>
+    </section>
+
+    <section class="index" aria-label="五份材料">
+      <div class="index-head">
+        <h2>材料索引</h2>
+        <p>建议顺序：IT 架构建立约束，数据架构定级，网络架构封住绕过路径，Agent 架构治理智能体，最后看项目如何落成同一套工作台。</p>
+      </div>
+
+      <a class="plate" href="https://swipth.github.io/it_design">
+        <span class="no">01</span>
+        <span>
+          <span class="tag">产品架构</span>
+          <h3>IT 架构</h3>
+          <p class="sub">传统医药上市公司 · 信息化产品架构</p>
+          <span class="lines">
+            <p class="line design-line"><em>架构</em>围绕 GMP/GSP、原料波动、学术推广与批次追溯，按协同、运营、生产质量、智能决策四层构建。用友 BIP 承担业财一体与上市披露。</p>
+            <p class="line team-line"><em>团队</em>预算有限时不并行铺开。第一年只做飞检与披露的最小完备集：OA、HR、BIP、WMS。其后是 LIMS / MES，第三年才是 CRM、BI 与企业知识库。</p>
+          </span>
+        </span>
+        <span class="go">进入</span>
+      </a>
+
+      <a class="plate" href="https://swipth.github.io/ai_design">
+        <span class="no">02</span>
+        <span>
+          <span class="tag">智能体</span>
+          <h3>Agent 架构</h3>
+          <p class="sub">企业级智能体 · 可交付、可治理、可排障、可进化</p>
+          <span class="lines">
+            <p class="line design-line"><em>架构</em>五层向上交付价值，安全与价值两条横切，数据、控制、价值三条流。流程能固化就用 Workflow，路径不固定再用单智能体，多角色仲裁才用多智能体。</p>
+            <p class="line team-line"><em>团队</em>每个场景交架构卡：目标、路径、边界、运行责任人、验收指标。答不清谁验收、谁可停止、谁担责的能力，不进当期范围。排障按五步走，复盘回写下一版门禁。</p>
+          </span>
+        </span>
+        <span class="go">进入</span>
+      </a>
+
+      <a class="plate" href="https://swipth.github.io/data_design">
+        <span class="no">03</span>
+        <span>
+          <span class="tag">数据</span>
+          <h3>数据架构</h3>
+          <p class="sub">数据架构与数据安全 · 密级 × 操作</p>
+          <span class="lines">
+            <p class="line design-line"><em>架构</em>权限同时满足 GMP 数据完整性与经营保密，冲突时合规优先。密级决定谁能看，操作决定能做什么。L4 放行与检验原始数据默认禁止删除，已生效修改走偏差并留审计追踪。</p>
+            <p class="line team-line"><em>团队</em>定级由业务负责人、QA、信息安全三方会签，质量负责人批准后归档。入职走岗位模板，转岗离职即时回收，至少每半年做一次全量权限审计。IT 可管账号，不能改检验结果。</p>
+          </span>
+        </span>
+        <span class="go">进入</span>
+      </a>
+
+      <a class="plate" href="https://swipth.github.io/network_design">
+        <span class="no">04</span>
+        <span>
+          <span class="tag">网络与底座</span>
+          <h3>网络架构</h3>
+          <p class="sub">基础架构部 · 信息安全架构</p>
+          <span class="lines">
+            <p class="line design-line"><em>架构</em>办公网、生产网、实验室网隔离，GMP 相关系统统一时钟，运维必经堡垒机并全程录屏。备份要能演练恢复并校验完整性。底层设施本身不能成为数据完整性漏洞。</p>
+            <p class="line team-line"><em>团队</em>部门边界写成一句话：QA 关心数据对不对，基础架构关心数据能不能被偷偷改。补丁、供应商远程、恢复演练都有审批和签名，运维便利让位于合规。</p>
+          </span>
+        </span>
+        <span class="go">进入</span>
+      </a>
+
+      <a class="plate" href="https://swipth.github.io/project_introduction">
+        <span class="no">05</span>
+        <span>
+          <span class="tag">落地</span>
+          <h3>部分项目经历</h3>
+          <p class="sub">企业数字化平台 · 千寻智能体</p>
+          <span class="lines">
+            <p class="line design-line"><em>架构</em>市场洞察、经营问数和知识库收进同一套工作台，企业微信与网页共用。销售、设备、访客、问答与文件消息仍走统一登录和网关。</p>
+            <p class="line team-line"><em>团队</em>多个业务系统共用入口、登录和网关。四套架构里的分层和边界，在这里收成同一套工作台。</p>
+          </span>
+        </span>
+        <span class="go">进入</span>
+      </a>
+    </section>
+
+    <section class="method">
+      <h2>同一套工作方法</h2>
+      <p>设计和带团队用的是同一组句子。先写约束，再排系统；先写边界，再分任务。</p>
+      <div class="rules">
+        <article class="rule">
+          <span>01</span>
+          <b>约束先于系统</b>
+          <p>先写清合规、数据完整性和不可绕过，再决定今年建哪些系统。</p>
+        </article>
+        <article class="rule">
+          <span>02</span>
+          <b>边界先于分工</b>
+          <p>谁能看、谁能改、谁不能碰业务数据，写在排期之前。</p>
+        </article>
+        <article class="rule">
+          <span>03</span>
+          <b>节奏先于铺开</b>
+          <p>最小完备集先上线。其余能力按销售模式和产能阶段再开。</p>
+        </article>
+        <article class="rule">
+          <span>04</span>
+          <b>验收先于上线</b>
+          <p>任务是否完成、依据是否授权、高风险是否有人确认、劣化能否回滚。</p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span>IDX-00 · 导航页</span>
+      <span>论证与图纸在各专题中</span>
+    </footer>
+  </main>
+  <script>
+    (function () {
+      var gate = document.getElementById("gate");
+      var sheet = document.getElementById("sheet");
+      var form = document.getElementById("gate-form");
+      var error = document.getElementById("gate-error");
+      var passed = false;
+
+      try { passed = sessionStorage.getItem("idx-access") === "1"; } catch (e) {}
+
+      function unlock() {
+        gate.hidden = true;
+        sheet.hidden = false;
+        try { sessionStorage.setItem("idx-access", "1"); } catch (e) {}
+      }
+
+      if (passed) unlock();
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var value = new FormData(form).get("password");
+        if (String(value) === "111") {
+          error.hidden = true;
+          unlock();
+          return;
+        }
+        error.hidden = false;
+        form.password.value = "";
+        form.password.focus();
+      });
+    })();
+
+    (function () {
+      var root = document.documentElement;
+      var buttons = document.querySelectorAll(".lens");
+      var hint = document.getElementById("lens-hint");
+      var hints = {
+        all: "两组并列。点一组，另一组退到后面，下面每份材料会跟着突出对应的那一行。",
+        design: "当前突出架构设计。再点一次，恢复两组并列。",
+        team: "当前突出团队管理。再点一次，恢复两组并列。"
+      };
+
+      function apply(next) {
+        root.setAttribute("data-lens", next);
+        buttons.forEach(function (button) {
+          button.setAttribute("aria-pressed", button.getAttribute("data-lens") === next ? "true" : "false");
+        });
+        if (hint) hint.textContent = hints[next];
+      }
+
+      buttons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          var lens = button.getAttribute("data-lens");
+          var current = root.getAttribute("data-lens") || "all";
+          apply(current === lens ? "all" : lens);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
